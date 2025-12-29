@@ -18,47 +18,51 @@ function playGame()
 {
     let humanScore = 0, computerScore = 0;
     function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
-    let winner = "";
-    if (humanChoice == "rock" && computerChoice == "scissors") winner = "h";
-    else if (humanChoice == "scissors" && computerChoice == "rock") winner = "c";
-    else if (humanChoice == "paper" && computerChoice == "rock") winner = "h";
-    else if (humanChoice == "rock" && computerChoice == "paper") winner = "c";
-    else if (humanChoice == "scissors" && computerChoice == "paper") winner = "h";
-    else if (humanChoice == "paper" && computerChoice == "scissors") winner = "c";
-    else winner = "d";
+      humanChoice = humanChoice.toLowerCase();
+      let winner = "";
+      if (humanChoice == "rock" && computerChoice == "scissors") winner = "h";
+      else if (humanChoice == "scissors" && computerChoice == "rock") winner = "c";
+      else if (humanChoice == "paper" && computerChoice == "rock") winner = "h";
+      else if (humanChoice == "rock" && computerChoice == "paper") winner = "c";
+      else if (humanChoice == "scissors" && computerChoice == "paper") winner = "h";
+      else if (humanChoice == "paper" && computerChoice == "scissors") winner = "c";
+      else winner = "d";
 
-    if (winner == "h") console.log(`You win! ${humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1)} beats ${computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1)}`);
-    else if (winner == "c") console.log(`You lose! ${computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1)} beats ${humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1)}`);
-    else console.log(`It's a draw! Both you and computer picked ${computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1)}`);
+      if (winner == "h") div.textContent = (`You win! ${humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1)} beats ${computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1)}`);
+      else if (winner == "c") div.textContent = (`You lose! ${computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1)} beats ${humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1)}`);
+      else div.textContent = (`It's a draw! Both you and computer picked ${computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1)}`);
 
-    if (winner == "h") humanScore++;
-    else if (winner == "c") computerScore++;
+      if (winner == "h") humanScore++;
+      else if (winner == "c") computerScore++;
+
+      var score = document.createTextNode(`Score: You: ${humanScore}, Computer: ${computerScore}`);
+      var won = document.createTextNode("");
+      if (humanScore == 5 || computerScore == 5) won.textContent = "Game over" + (winner == "h" ? "you win" : "computer wins");
+      div.appendChild(score);
+      div.appendChild(won);
+
     }
 
-    let humanSelection = getHumanChoice();
-    let computerSelection = getComputerChoice();
-    playRound(humanSelection, computerSelection);
+    const rock = document.createElement("button");
+    rock.textContent = "ROCK";
+    const paper = document.createElement("button");
+    paper.textContent = "PAPER";
+    const scissors = document.createElement("button");
+    scissors.textContent = "SCISSORS";
 
-    humanSelection = getHumanChoice();
-    computerSelection = getComputerChoice();
-    playRound(humanSelection, computerSelection);
+    rock.addEventListener('click', (event) => playRound("rock", getComputerChoice()));
+    paper.addEventListener('click', (event) => playRound("paper", getComputerChoice()));
+    scissors.addEventListener('click', (event) => playRound("scissors", getComputerChoice()));
 
-    humanSelection = getHumanChoice();
-    computerSelection = getComputerChoice();
-    playRound(humanSelection, computerSelection);
+    document.body.appendChild(rock);
+    document.body.appendChild(paper);
+    document.body.appendChild(scissors);
+    
+    const div = document.createElement("div");
+    document.body.appendChild(div);
+    
+    
 
-    humanSelection = getHumanChoice();
-    computerSelection = getComputerChoice();
-    playRound(humanSelection, computerSelection);
-
-    humanSelection = getHumanChoice();
-    computerSelection = getComputerChoice();
-    playRound(humanSelection, computerSelection);
-
-    if (humanScore > computerScore) console.log(`You won! Score: ${humanScore} - ${computerScore} in your favour`);
-    else if (humanScore < computerScore) console.log(`You lose! Score: ${computerScore} - ${humanScore} against your favour`);
-    else console.log(`The game is a draw! Score: ${computerScore} - ${humanScore}`);
 
 }
 
